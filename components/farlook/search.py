@@ -23,7 +23,9 @@ class FarlookSearch(Component):
             name="max_results", display_name="Maximum Results", value=3, required=True
         ),
     ]
-    outputs: ClassVar[list] = [Output(name="sources", display_name="Sources", method="search")]
+    outputs: ClassVar[list] = [
+        Output(name="sources", display_name="Sources", method="search")
+    ]
 
     async def search(self) -> list[Data]:
         query = self.query.strip()

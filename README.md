@@ -5,24 +5,24 @@
 <p align="center">Pass web results into a Langflow pipeline or let an agent choose which page to read.</p>
 
 <p align="center">
-  <strong>Langflow Tool Mode</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#web-tools">Web tools</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
+  <strong>Langflow Tool Mode</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#web-tools">Web tools</a> &nbsp;·&nbsp; <a href="API.md">21 operations</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
 </p>
 
 ## Install
 
-Set `LANGFLOW_COMPONENTS_PATH` to the absolute path of this repository's
-`components` directory and restart Langflow. Alternatively paste each of
-`components/farlook/search.py` and `components/farlook/extract.py` into its
-own Custom Component. Both use the `httpx` client included in Langflow.
+[Download farlook-langflow.zip](https://github.com/farlookhq/farlook-langflow/releases/download/v0.1.0/farlook-langflow.zip)
 
-Select a secret [API key](https://farlook.dev/dashboard/keys) with the
-corresponding permissions. Search returns a list of records with `title`,
-`url` and `text`. Choose a URL, then pass it to Extract to get a record
-with the full Markdown in `text`. Enable Tool Mode on either component
-to connect it to an Agent. Only the query or URL is a model input.
+From the unpacked project directory, install the helper in the Python
+environment that runs Langflow:
 
-Test the component loader with mocked HTTP:
-`uv run --no-project --python 3.12 --with lfx==1.14.1 python -m unittest test_components`.
+```bash
+python -m pip install .
+```
+
+Set `LANGFLOW_COMPONENTS_PATH` to the absolute path of the included
+`components` folder and restart Langflow. Select a secret
+[API key](https://farlook.dev/dashboard/keys) on each component.
+Enable Tool Mode on Search and Extract to let an agent choose the query or URL.
 
 ## Try it
 
@@ -37,6 +37,10 @@ Look for `asyncio.create_task` and the supplied URL. Then enable search and repe
 [Check the source](https://docs.python.org/3/library/asyncio-task.html)
 
 ## Web tools
+
+The [21 API components](API.md) return `Data` records for workflows.
+The two shortcuts below return page text directly. Use explicit workflow nodes
+for monitor changes, job cancellation and webhook registration.
 
 | Tool | Scope | Output |
 | :--- | :--- | :--- |
@@ -58,6 +62,13 @@ in a rolling 24-hour window. No key is required.
 
 From this checkout, run `python3 check.py` with Python 3.10+ to verify the
 guest endpoint. The script lists the tools without calling either one.
+
+<details>
+<summary><strong>Developer setup and tests</strong></summary>
+
+`uv run --no-project --python 3.12 --with lfx==1.14.1 python -m unittest`.
+
+</details>
 
 <details>
 <summary><strong>Troubleshooting and privacy</strong></summary>

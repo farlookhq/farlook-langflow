@@ -21,7 +21,9 @@ class FarlookExtract(Component):
             name="url", display_name="Public URL", required=True, tool_mode=True
         ),
     ]
-    outputs: ClassVar[list] = [Output(name="page", display_name="Page", method="extract")]
+    outputs: ClassVar[list] = [
+        Output(name="page", display_name="Page", method="extract")
+    ]
 
     async def extract(self) -> Data:
         url = self.url.strip()

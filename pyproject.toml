@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "farlook-langflow"
+version = "0.1.0"
+description = "Farlook web and workspace components for Langflow"
+requires-python = ">=3.12"
+dependencies = ["httpx>=0.28,<1"]
+
+[tool.setuptools]
+py-modules = ["farlook_langflow_api"]
