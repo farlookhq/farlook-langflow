@@ -1,26 +1,23 @@
 <p align="center">
-  <a href="https://farlook.dev"><img src="banner.png" width="100%" alt="Farlook for Langflow"></a>
+  <a href="https://farlook.dev"><img src="https://raw.githubusercontent.com/farlookhq/farlook-langflow/master/banner.png" width="100%" alt="Farlook for Langflow"></a>
 </p>
 
 <p align="center">Pass web results into a Langflow pipeline or let an agent choose which page to read.</p>
 
 <p align="center">
-  <strong>Langflow Tool Mode</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#web-tools">Web tools</a> &nbsp;·&nbsp; <a href="API.md">21 operations</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
+  <strong>Langflow Tool Mode</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#web-tools">Web tools</a> &nbsp;·&nbsp; <a href="https://github.com/farlookhq/farlook-langflow/blob/master/API.md">21 operations</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
 </p>
 
 ## Install
 
-[Download farlook-langflow.zip](https://github.com/farlookhq/farlook-langflow/releases/download/v0.1.0/farlook-langflow.zip)
-
-From the unpacked project directory, install the helper in the Python
-environment that runs Langflow:
+Use the Python 3.12+ environment that runs Langflow with LFX 1.14.1 or later in the 1.x series:
 
 ```bash
-python -m pip install .
+python -m pip install farlook-langflow
 ```
 
-Set `LANGFLOW_COMPONENTS_PATH` to the absolute path of the included
-`components` folder and restart Langflow. Select a secret
+Restart Langflow and look for Farlook Search in the component list.
+If you installed the 0.1.0 ZIP, remove just the old Farlook folder from your custom component path to avoid duplicates. Select a secret
 [API key](https://farlook.dev/dashboard/keys) on each component.
 Enable Tool Mode on Search and Extract to let an agent choose the query or URL.
 
@@ -38,7 +35,7 @@ Look for `asyncio.create_task` and the supplied URL. Then enable search and repe
 
 ## Web tools
 
-The [21 API components](API.md) return `Data` records for workflows.
+The [21 API components](https://github.com/farlookhq/farlook-langflow/blob/master/API.md) return `Data` records for workflows.
 The two shortcuts below return page text directly. Use explicit workflow nodes
 for monitor changes, job cancellation and webhook registration.
 

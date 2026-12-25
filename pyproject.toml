@@ -4,10 +4,25 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "farlook-langflow"
-version = "0.1.0"
+version = "0.1.1"
 description = "Farlook web and workspace components for Langflow"
+readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["httpx>=0.28,<1"]
+dependencies = ["httpx>=0.28,<1", "lfx>=1.14.1,<2"]
+keywords = ["langflow", "lfx", "extension", "farlook", "web-search"]
+
+[project.urls]
+Homepage = "https://farlook.dev"
+Repository = "https://github.com/farlookhq/farlook-langflow"
+Documentation = "https://github.com/farlookhq/farlook-langflow/blob/master/API.md"
+
+[project.entry-points."langflow.extensions"]
+farlook-langflow = "farlook_langflow"
 
 [tool.setuptools]
 py-modules = ["farlook_langflow_api"]
+packages = ["farlook_langflow", "farlook_langflow.components.farlook"]
+package-dir = {"farlook_langflow.components.farlook" = "components/farlook"}
+
+[tool.setuptools.package-data]
+farlook_langflow = ["extension.json"]

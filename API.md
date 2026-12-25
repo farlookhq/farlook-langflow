@@ -1,7 +1,6 @@
 # Farlook operations
 
-Run `python -m pip install .` in the environment that runs Langflow and
-point `LANGFLOW_COMPONENTS_PATH` at this checkout's `components` folder.
+Run `python -m pip install farlook-langflow` in the environment that runs Langflow.
 Restart Langflow. These components return a `Data` record holding the API result.
 Use one URL per line for lists and **Options JSON** for fields such as
 `{"formats":["text","html"]}`. The compact Search and Extract also work standalone.
