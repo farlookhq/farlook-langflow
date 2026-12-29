@@ -5,7 +5,7 @@
 <p align="center">Pass web results into a Langflow pipeline or let an agent choose which page to read.</p>
 
 <p align="center">
-  <strong>Langflow Tool Mode</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#web-tools">Web tools</a> &nbsp;·&nbsp; <a href="https://github.com/farlookhq/farlook-langflow/blob/master/API.md">21 operations</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
+  <strong>Langflow Tool Mode</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#web-tools">Web tools</a> &nbsp;·&nbsp; <a href="https://github.com/farlookhq/farlook-langflow/blob/master/API.md">27 operations</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
 </p>
 
 ## Install
@@ -35,7 +35,7 @@ Look for `asyncio.create_task` and the supplied URL. Then enable search and repe
 
 ## Web tools
 
-The [21 API components](https://github.com/farlookhq/farlook-langflow/blob/master/API.md) return `Data` records for workflows.
+The [27 API components](https://github.com/farlookhq/farlook-langflow/blob/master/API.md) return `Data` records for workflows.
 The two shortcuts below return page text directly. Use explicit workflow nodes
 for monitor changes, job cancellation and webhook registration.
 

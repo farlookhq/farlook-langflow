@@ -68,7 +68,7 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
                     if getattr(i, "tool_mode", False):
                         self.assertTrue(i.name.startswith("arg_"))
                         self.assertNotIn(k, api.WRITES)
-        self.assertEqual(send.call_count, 21)
+        self.assertEqual(send.call_count, 27)
 
     def test_guards(self):
         for key in api.WRITES:
@@ -83,6 +83,8 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
         for key, args in [
             ("batch_extract", {"urls": [url, url]}),
             ("job", {"job_id": "../usage"}),
+            ("data_method", {"platform": "../usage", "method": "item"}),
+            ("data_call", {"platform": "store", "method": "item", "params_json": "[]"}),
             ("create_monitor", {"url": url, "interval_seconds": 60, "confirm": True}),
             ("get_monitor", {"monitor_id": "wrong"}),
             ("logs", {"cursor": "0"}),

@@ -1,10 +1,16 @@
-"""Request contracts for the 21 operations in https://farlook.dev/openapi.json."""
+"""Request contracts for the 27 operations in https://farlook.dev/openapi.json."""
 
 import json
 import re
 from datetime import date
 
 ROUTES = {
+    "data_categories": ("GET", "/data/categories", []),
+    "data_platforms": ("GET", "/data/platforms", []),
+    "data_methods": ("GET", "/data/methods", []),
+    "data_platform": ("GET", "/data/platforms/{platform}", []),
+    "data_method": ("GET", "/data/methods/{platform}/{method}", []),
+    "data_call": ("POST", "/data/{platform}/{method}", []),
     "search": ("POST", "/search", ["formats"]),
     "extract": (
         "POST",
@@ -32,6 +38,38 @@ ROUTES = {
     "rewind": ("POST", "/rewind", ["summary", "highlights"]),
 }
 RULES = {
+    "data_categories": {
+        "category": ["str", False, None, None],
+        "platform": ["str", False, None, None],
+        "q": ["str", False, None, None],
+        "limit": ["int", False, None, [1, 100]],
+        "cursor": ["str", False, None, None],
+    },
+    "data_platforms": {
+        "category": ["str", False, None, None],
+        "platform": ["str", False, None, None],
+        "q": ["str", False, None, None],
+        "limit": ["int", False, None, [1, 100]],
+        "cursor": ["str", False, None, None],
+    },
+    "data_methods": {
+        "category": ["str", False, None, None],
+        "platform": ["str", False, None, None],
+        "q": ["str", False, None, None],
+        "limit": ["int", False, None, [1, 100]],
+        "cursor": ["str", False, None, None],
+    },
+    "data_platform": {"platform": ["str", True, None, None]},
+    "data_method": {
+        "platform": ["str", True, None, None],
+        "method": ["str", True, None, None],
+    },
+    "data_call": {
+        "platform": ["str", True, None, None],
+        "method": ["str", True, None, None],
+        "params_json": ["str", True, None, None],
+        "idempotency_key": ["str", False, None, None],
+    },
     "search": {
         "query": ["str", True, None, None],
         "search_depth": ["str", False, ["basic", "advanced"], None],
@@ -107,6 +145,8 @@ RULES = {
                 "batch_extract",
                 "website_to_markdown",
                 "ai_readiness",
+                "social",
+                "data",
                 "rewind",
                 "contents",
             ],
@@ -273,7 +313,21 @@ def build_request(name, args, settings):
             raise ValueError("Expected text: " + key)
         if choices and value not in choices:
             raise ValueError("Invalid choice for " + key)
-        if key in ["job_id", "monitor_id"]:
+        if key in ("platform", "method") and "{" + key + "}" in path:
+            pattern = (
+                r"[a-z][a-z0-9_]{0,39}"
+                if key == "platform"
+                else r"[a-z][a-z0-9_]{0,79}"
+            )
+            if not re.fullmatch(pattern, value):
+                raise ValueError("Invalid Data " + key)
+            path = path.replace("{" + key + "}", value)
+        elif key == "params_json":
+            obj = json.loads(value)
+            if not isinstance(obj, dict):
+                raise ValueError("Data input must be a JSON object.")
+            params.update(obj)
+        elif key in ["job_id", "monitor_id"]:
             if not re.fullmatch(
                 r"[a-f0-9]{32}" if key == "monitor_id" else r"[A-Za-z0-9_-]+", value
             ):
@@ -374,7 +428,9 @@ def form_request(name, values, credentials):
     headers["Authorization"] = "Bearer " + key
     return (method, "https://farlook.dev/v1" + path), {
         "params": params if method == "GET" else None,
-        "json": params if method == "POST" and params else None,
+        "json": params
+        if method == "POST" and (params or name == "data_call")
+        else None,
         "headers": headers,
         "follow_redirects": False,
         "timeout": 120,

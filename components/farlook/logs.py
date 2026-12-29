@@ -31,7 +31,7 @@ class FarlookLogs(Component):
         MessageTextInput(
             name="arg_operation",
             display_name="Operation",
-            info="Operation Choices: search_basic, search_advanced, extract, map, crawl, research, batch_extract, website_to_markdown, ai_readiness, rewind, contents.",
+            info="Operation Choices: search_basic, search_advanced, extract, map, crawl, research, batch_extract, website_to_markdown, ai_readiness, social, data, rewind, contents.",
             required=False,
             tool_mode=True,
         ),
